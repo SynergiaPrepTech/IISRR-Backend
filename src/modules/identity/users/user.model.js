@@ -1,19 +1,12 @@
-import mongoose, { Schema } from "mongoose";
-
-const userSchema = new Schema(
-  {
-    fullName: {
-      type: String,
-      required: ["Fullname is required", true],
-      trim: true,
-      minlenght: [2, "Fullname must be atleast 2 Characters"],
-      maxlength: [50, "Fullname can't be over 50 characters"],
-    },
-    email: {
-        
-    }
-  },
-  { timestamps: true },
-);
-
-export const User = mongoose.model("User", userSchema);
+// Users live in MySQL. The table is defined in
+// src/database/migrations/001_identity.sql.
+export const toUser = (row) =>
+  row && {
+    id: row.id,
+    fullName: row.full_name,
+    email: row.email,
+    passwordHash: row.password_hash,
+    status: row.status,
+    lastLoginAt: row.last_login_at,
+    createdAt: row.created_at,
+  };
