@@ -6,15 +6,15 @@ class APIERR extends Error {
     error = [],
     stack,
   ) {
-    ((this.statusCode = statusCode),
-      (this.message = message),
-      (this.data = data),
-      (this.error = error));
-    this.stack = stack;
+    super(message);
+    this.name = this.constructor.name;
+    this.statusCode = statusCode;
+    this.data = data;
+    this.error = error;
     if (stack) {
       this.stack = stack;
     } else {
-      Error.captureStackTrace = (this, this.constructor);
+      Error.captureStackTrace(this, this.constructor);
     }
   }
 }
