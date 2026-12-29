@@ -33,6 +33,7 @@ export const PERMISSIONS = {
   COURSE_CREATE: "course:create",
   COURSE_PUBLISH: "course:publish",
   BATCH_ASSIGN: "batch:assign",
+  ENROLLMENT_DECIDE: "enrollment:decide",
   CERTIFICATE_ISSUE: "certificate:issue",
   CURRICULUM_EDIT: "curriculum:edit",
   ATTENDANCE_MARK: "attendance:mark",

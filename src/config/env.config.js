@@ -6,12 +6,19 @@ const seconds = z.coerce.number().int().positive();
 
 const schema = z
   .object({
-    NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+    NODE_ENV: z
+      .enum(["development", "test", "production"])
+      .default("development"),
     PORT: z.coerce.number().int().default(5000),
     CLIENT_ORIGINS: z
       .string()
       .default("http://localhost:3000")
-      .transform((value) => value.split(",").map((origin) => origin.trim()).filter(Boolean)),
+      .transform((value) =>
+        value
+          .split(",")
+          .map((origin) => origin.trim())
+          .filter(Boolean),
+      ),
     // Number of reverse proxies in front of the API (1 when only Nginx is used).
     TRUST_PROXY: z.coerce.number().int().min(0).default(0),
 

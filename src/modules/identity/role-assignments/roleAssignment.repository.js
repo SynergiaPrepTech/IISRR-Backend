@@ -9,11 +9,12 @@ export const roleAssignmentRepository = {
   },
 
   // Assigning a role the user already has is a no-op.
-  add: (userId, role, assignedBy) =>
+  add: (userId, role, assignedBy, connection) =>
     query(
       `INSERT INTO role_assignments (user_id, role, assigned_by) VALUES (?, ?, ?)
        ON DUPLICATE KEY UPDATE role = role`,
       [userId, role, assignedBy],
+      connection,
     ),
 
   remove: async (userId, role) => {

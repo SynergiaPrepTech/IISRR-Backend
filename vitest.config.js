@@ -2,7 +2,11 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    include: ["tests/integration/identity/*.test.js", "tests/authorization/identity/rbac.test.js"],
+    include: [
+      "tests/integration/identity/*.test.js",
+      "tests/integration/learning/*.test.js",
+      "tests/authorization/identity/rbac.test.js",
+    ],
     globalSetup: "./tests/setup/globalSetup.js",
     // Test files share one MySQL and one Redis database.
     fileParallelism: false,
