@@ -10,7 +10,7 @@ REST API for IISRR, built with Node.js, Express 5, MySQL and Redis.
 - **Course enrollment:** users upload a payment receipt, and a course admin
   approves or rejects the application (there is no payment gateway)
 - **Course management:** a course admin adds, edits, publishes, hides and
-  deletes courses
+  deletes courses, with their images, notes, instructors and institute
 - **Governing body and editorial board:** admins edit the people shown on the
   website, with their photos and links
 
@@ -115,7 +115,7 @@ Inside a module, a request goes through
 ## Documentation
 
 - [Authentication and access control](docs/authentication.md)
-- [Governing body and editorial board API](docs/api-documentation.md)
+- [Governing body, editorial board, gallery, institutes and instructors API](docs/api-documentation.md)
 - [Deploying to production](docs/deployment.md)
 - [Course enrollment](docs/workflows/course-workflow.md)
 - [Security design and production checklist](docs/security.md)

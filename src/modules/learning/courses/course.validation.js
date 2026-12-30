@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   COURSE_LEVELS,
+  COURSE_LIMITS,
   COURSE_MODES,
   COURSE_STATUS,
 } from "./course.constants.js";
@@ -14,6 +15,8 @@ const optionalText = (max) =>
     .max(max)
     .nullish()
     .transform((value) => value || null);
+
+const text = (max) => z.string().trim().min(1).max(max);
 
 const params = z.object({ courseId: z.uuid() });
 
@@ -36,6 +39,19 @@ export const createCourseSchema = {
     duration: optionalText(100),
     startDate: z.iso.date().nullish().default(null),
     eligibility: optionalText(1000),
+    instituteId: z.uuid().nullish().default(null),
+    // In the order they are shown.
+    instructorIds: z
+      .array(z.uuid())
+      .max(COURSE_LIMITS.instructors)
+      .refine((ids) => new Set(ids).size === ids.length, "Must not repeat an instructor")
+      .default([]),
+    keyKnowledge: z.array(text(300)).max(COURSE_LIMITS.keyKnowledge).default([]),
+    importantNotes: z.array(text(500)).max(COURSE_LIMITS.importantNotes).default([]),
+    additionalDetails: z
+      .array(z.object({ label: text(100), value: text(500) }))
+      .max(COURSE_LIMITS.additionalDetails)
+      .default([]),
     status: status.default(COURSE_STATUS.DRAFT),
   }),
 };

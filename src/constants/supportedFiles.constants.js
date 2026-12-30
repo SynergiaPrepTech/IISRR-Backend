@@ -14,4 +14,5 @@ const WEBP = {
 };
 
 export const RECEIPT_FILE_TYPES = [PDF, JPG, PNG];
+export const NOTE_FILE_TYPES = [PDF];
 export const PHOTO_FILE_TYPES = [JPG, PNG, WEBP];

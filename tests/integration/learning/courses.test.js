@@ -25,6 +25,9 @@ const add = async (title, fee, status) => {
   return id;
 };
 
+// What a course without these details says in the public list.
+const blank = { summary: null, level: null, mode: null, duration: null, startDate: null, institute: null, thumbnail: null };
+
 test("anyone can list published courses, by title, without drafts", async () => {
   const second = await add("Statistics", 999.5, "published");
   const first = await add("Research Methods", 1500, "published");
@@ -33,8 +36,8 @@ test("anyone can list published courses, by title, without drafts", async () => 
   const response = await api().get("/api/v1/courses");
   expect(response.status).toBe(200);
   expect(response.body.data).toEqual([
-    { id: first, title: "Research Methods", fee: 1500 },
-    { id: second, title: "Statistics", fee: 999.5 },
+    { id: first, title: "Research Methods", fee: 1500, ...blank },
+    { id: second, title: "Statistics", fee: 999.5, ...blank },
   ]);
 });
 
@@ -66,7 +69,8 @@ test("a course admin adds a draft with every detail, then publishes and hides it
   expect((await as(api().get(`${URL}/manage`), admin)).body.data).toEqual([added.body.data]);
 
   expect((await setStatus("published")).body.data.status).toBe("published");
-  expect(await publicList()).toEqual([{ id, title: "Data Analysis", fee: 2499.5 }]);
+  const { title, summary, level, mode, duration, startDate } = details;
+  expect(await publicList()).toEqual([{ ...blank, id, title, fee: 2499.5, summary, level, mode, duration, startDate }]);
   expect((await setStatus("draft")).status).toBe(200);
   expect(await publicList()).toEqual([]);
 });

@@ -126,3 +126,51 @@ Unlike the other endpoints, `POST /contact` answers invalid input with 422 and
 `{ "error": { "message", "fields": { "email": "..." } } }`, which the form shows beside each
 field. An email address can send 5 messages an hour. One IP address can send 100, because
 the website's server sends the form for all its visitors. More get a 429.
+
+# Institutes API
+
+The institutes that offer courses. A course admin or a Super Admin manages them
+(`institute:manage`).
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/institutes` | Public | All institutes, by name |
+| GET | `/institutes/:instituteId` | Public | One institute |
+| GET | `/institutes/photos/:file` | Public | A logo; use the address in `logo.src` |
+| POST | `/institutes` | Admin | Add an institute |
+| PUT | `/institutes/:instituteId` | Admin | Replace every detail. One that is left out is cleared |
+| DELETE | `/institutes/:instituteId` | Admin | Delete an institute. `409` while it has courses or instructors |
+| PUT, DELETE | `/institutes/:instituteId/logo` | Admin | Upload or remove the logo, in a field named `logo` |
+
+| Field | Rule |
+|---|---|
+| `name` | Required, up to 200 characters, and different from the others (`409`) |
+| `location` | Up to 150 characters |
+| `website` | An address that starts with `http://` or `https://` |
+| `description` | Up to 5000 characters |
+
+# Instructors API
+
+Public profiles of the people who teach. They are not accounts: the `instructor`
+role is given separately. A course admin manages them (`instructor:manage`).
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/instructors` | Public | All instructors, by name |
+| GET | `/instructors/:instructorId` | Public | One instructor |
+| GET | `/instructors/photos/:file` | Public | A photo; use the address in `photo.src` |
+| POST | `/instructors` | Admin | Add an instructor |
+| PUT | `/instructors/:instructorId` | Admin | Replace every detail. One that is left out is cleared |
+| DELETE | `/instructors/:instructorId` | Admin | Delete an instructor. `409` while they teach a course |
+| PUT, DELETE | `/instructors/:instructorId/photo` | Admin | Upload or remove the photo, in a field named `photo` |
+
+| Field | Rule |
+|---|---|
+| `name` | Required, up to 150 characters |
+| `designation` | Up to 150 characters |
+| `instituteId` | The institute they belong to. The answer has `institute`: `{ id, name }` or `null` |
+| `expertise` | Up to 20 subjects of 100 characters |
+| `biography` | Up to 5000 characters |
+| `links` | Up to 10 of `{ "label", "url" }` |
+
+Logos and photos are JPG, PNG or WebP, up to 5 MB.

@@ -45,6 +45,14 @@ export const enrollmentRepository = {
     return rows.length > 0;
   },
 
+  hasApproved: async (userId, courseId) => {
+    const rows = await query(
+      "SELECT 1 FROM enrollments WHERE user_id = ? AND course_id = ? AND status = ?",
+      [userId, courseId, ENROLLMENT_STATUS.APPROVED],
+    );
+    return rows.length > 0;
+  },
+
   create: async (enrollment) => {
     const id = randomUUID();
     try {

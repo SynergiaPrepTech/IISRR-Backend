@@ -36,11 +36,22 @@ All paths start with `/api/v1/enrollments` and need
 {
   "success": true,
   "message": "Success",
-  "data": [{ "id": "6f1c...", "title": "Research Methods", "fee": 1500 }]
+  "data": [{
+    "id": "6f1c...", "title": "Research Methods", "fee": 1500,
+    "summary": "...", "level": "beginner", "mode": "online", "duration": "8 weeks",
+    "startDate": "2027-02-01", "institute": { "id": "...", "name": "..." },
+    "thumbnail": "https://..."
+  }]
 }
 ```
 
+Everything after `fee` is `null` when it was not given.
+
 Use `id` as the `courseId` when applying.
+
+`GET /api/v1/courses/:courseId` is also public. It returns every detail of one
+published course for its page, with the fields listed below. A draft answers `404`.
+The [notes](#course-notes) are not mentioned, because they are private.
 
 ## Managing courses (course admin)
 
@@ -51,6 +62,8 @@ Use `id` as the `courseId` when applying.
 | `PUT /api/v1/courses/:courseId` | `course:create` | Replace every detail except `status`. A detail left out is cleared |
 | `DELETE /api/v1/courses/:courseId` | `course:create` | Delete a course. `409` if it has applications: hide it instead |
 | `PATCH /api/v1/courses/:courseId/status` | `course:publish` | Publish or hide a course |
+| `PUT /api/v1/courses/:courseId/banner` | `course:create` | Upload or replace the banner. `DELETE` removes it |
+| `PUT /api/v1/courses/:courseId/thumbnail` | `course:create` | Upload or replace the thumbnail. `DELETE` removes it |
 
 Add a course with a JSON body. Only `title` and `fee` are required:
 
@@ -65,13 +78,42 @@ Add a course with a JSON body. Only `title` and `fee` are required:
 | `mode` | `online`, `offline` or `hybrid` |
 | `startDate` | `YYYY-MM-DD` |
 | `eligibility` | At most 1000 characters |
+| `instituteId` | The [institute](../api-documentation.md#institutes-api) that offers the course |
+| `instructorIds` | Up to 20 [instructors](../api-documentation.md#instructors-api), in the order they are shown |
+| `keyKnowledge` | What people learn: up to 30 texts of 300 characters |
+| `importantNotes` | Up to 20 texts of 500 characters |
+| `additionalDetails` | Up to 20 of `{ "label", "value" }`, 100 and 500 characters |
 | `status` | `draft` (default) or `published` |
+
+The answer has `institute` (`{ id, name, logo }` or `null`) and `instructors`
+(`[{ id, name, designation, photo }]`) instead of the ids. `instructor` is plain
+text for somebody without a profile.
+
+Add the course first, then send each image as `multipart/form-data`, in a field
+named `banner` or `thumbnail`: JPG, PNG or WebP, up to 10 MB. The answer has the
+full address of the image, or `null`.
 
 The answer has the same fields plus `id` and `createdAt`, with `fee` as a number
 and `null` for details that were not given. `PATCH` takes `{ "status": "published" }`
 or `{ "status": "draft" }`. Hiding a course stops new applications and leaves the
 existing ones as they are. Changing the fee does not change `courseFee` on
 applications already sent.
+
+## Course notes
+
+Notes are PDF files for the people who take the course. They are never public.
+
+| Method and path | Who | Purpose |
+| --- | --- | --- |
+| `GET /api/v1/courses/:courseId/notes` | Course admin, or a student whose application for this course is approved | List the notes, in the order they were added |
+| `GET /api/v1/courses/:courseId/notes/:noteId/file` | The same people | Download the PDF |
+| `POST /api/v1/courses/:courseId/notes` | `course:create` | Add a note |
+| `DELETE /api/v1/courses/:courseId/notes/:noteId` | `course:create` | Delete a note and its file |
+
+Add a note as `multipart/form-data` with a `title` of 1 to 150 characters and a
+`file`: a PDF of up to 20 MB. A course can have 50 notes. A note is
+`{ id, title, size, createdAt }`, with `size` in bytes. Deleting the course
+deletes its notes.
 
 ## Applying
 
@@ -210,13 +252,14 @@ also check for an approved enrollment in that course.
 ## Setup
 
 1. Run `npm run migrate` to create the `courses` and `enrollments` tables
-   and add the course details.
+   and add the course details, notes, institutes and instructors.
 2. Give the reviewer the `course_admin` role: a super admin sends
    `POST /api/v1/role-assignments` with `{ "email": "...", "role": "course_admin" }`.
 3. Add courses in the admin portal, or with `POST /api/v1/courses`. Published
    courses then appear in `GET /api/v1/courses`.
 
-Receipts are stored in `storage/receipts`, outside git. Back the folder up, and
+Receipts are stored in `storage/receipts` and course images in `storage/courses`, and course
+notes in `storage/course-notes`, outside git. Back the folder up, and
 mount it as a volume when running in Docker. Any reverse proxy must accept
-request bodies a little over 5 MB; Nginx allows only 1 MB unless
+request bodies a little over 20 MB; Nginx allows only 1 MB unless
 `client_max_body_size` is raised.

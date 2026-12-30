@@ -11,6 +11,7 @@ export const PERMISSIONS = {
 
   // Institution
   GOVERNING_BODY_MANAGE: "governing_body:manage",
+  INSTITUTE_MANAGE: "institute:manage",
 
   // Website content
   GALLERY_MANAGE: "gallery:manage",
@@ -43,6 +44,7 @@ export const PERMISSIONS = {
   // Course
   COURSE_CREATE: "course:create",
   COURSE_PUBLISH: "course:publish",
+  INSTRUCTOR_MANAGE: "instructor:manage",
   BATCH_ASSIGN: "batch:assign",
   ENROLLMENT_DECIDE: "enrollment:decide",
   CERTIFICATE_ISSUE: "certificate:issue",

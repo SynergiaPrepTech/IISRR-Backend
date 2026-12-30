@@ -22,13 +22,34 @@ export const storageConfig = {
     maxBytes: 5 * 1024 * 1024,
   },
   galleryPhotos: {
-    directory: fileURLToPath(
-      new URL("../../storage/gallery", import.meta.url),
-    ),
+    directory: fileURLToPath(new URL("../../storage/gallery", import.meta.url)),
     maxBytes: 10 * 1024 * 1024,
   },
   heroPhotos: {
     directory: fileURLToPath(new URL("../../storage/hero", import.meta.url)),
     maxBytes: 10 * 1024 * 1024,
+  },
+  instructorPhotos: {
+    directory: fileURLToPath(
+      new URL("../../storage/instructors", import.meta.url),
+    ),
+    maxBytes: 5 * 1024 * 1024,
+  },
+  instituteLogos: {
+    directory: fileURLToPath(
+      new URL("../../storage/institutes", import.meta.url),
+    ),
+    maxBytes: 5 * 1024 * 1024,
+  },
+  coursePhotos: {
+    directory: fileURLToPath(new URL("../../storage/courses", import.meta.url)),
+    maxBytes: 10 * 1024 * 1024,
+  },
+  // Private, like receipts.
+  courseNotes: {
+    directory: fileURLToPath(
+      new URL("../../storage/course-notes", import.meta.url),
+    ),
+    maxBytes: 20 * 1024 * 1024,
   },
 };

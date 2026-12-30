@@ -2,21 +2,38 @@ import { HTTP_STATUS_CODE } from "../../../config/http.config.js";
 import { APIRES } from "../../../core/responses/ApiResponse.js";
 import { asyncHandler } from "../../../utils/asyncHandler.js";
 import {
-  serializeCourse,
   serializeCourseForAdmin,
+  serializeCourseForList,
+  serializeCourseForVisitor,
 } from "./course.serializer.js";
 import {
   createCourse,
+  getPublishedCourse,
   listAllCourses,
   listPublishedCourses,
   removeCourse,
+  removeCourseImage,
+  setCourseImage,
   setCourseStatus,
   updateCourse,
 } from "./course.service.js";
 
 export const list = asyncHandler(async (req, res) => {
   const courses = await listPublishedCourses();
-  return APIRES(res, HTTP_STATUS_CODE.SUCCESS, courses.map(serializeCourse));
+  return APIRES(
+    res,
+    HTTP_STATUS_CODE.SUCCESS,
+    courses.map(serializeCourseForList),
+  );
+});
+
+export const get = asyncHandler(async (req, res) => {
+  const course = await getPublishedCourse(req.params.courseId);
+  return APIRES(
+    res,
+    HTTP_STATUS_CODE.SUCCESS,
+    serializeCourseForVisitor(course),
+  );
 });
 
 export const listForAdmin = asyncHandler(async (req, res) => {
@@ -73,3 +90,34 @@ export const setStatus = asyncHandler(async (req, res) => {
   };
   return APIRES(res, HTTP_STATUS_CODE.SUCCESS, serializeCourseForAdmin(course));
 });
+
+// `image` is one of COURSE_IMAGES.
+export const setImage = (image) =>
+  asyncHandler(async (req, res) => {
+    const course = await setCourseImage(req.params.courseId, image, req.file);
+    res.locals.audit = {
+      targetId: course.id,
+      details: { title: course.title, change: `${image} updated` },
+    };
+    return APIRES(
+      res,
+      HTTP_STATUS_CODE.SUCCESS,
+      serializeCourseForAdmin(course),
+      "Image updated",
+    );
+  });
+
+export const removeImage = (image) =>
+  asyncHandler(async (req, res) => {
+    const course = await removeCourseImage(req.params.courseId, image);
+    res.locals.audit = {
+      targetId: course.id,
+      details: { title: course.title, change: `${image} removed` },
+    };
+    return APIRES(
+      res,
+      HTTP_STATUS_CODE.SUCCESS,
+      serializeCourseForAdmin(course),
+      "Image removed",
+    );
+  });
