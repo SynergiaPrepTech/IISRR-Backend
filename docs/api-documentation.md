@@ -104,3 +104,25 @@ A Super Admin manages the slides at the top of the homepage.
 | `buttonLink` | Required. `https://...`, or a homepage section such as `#research` |
 | `focus`, `mobileFocus` | Optional. The part of the photo kept in view on computers and phones, as `left% top%`. Default `50% 40%` |
 | `mobileWide` | Optional. `true` keeps a wider crop on phones, for people who sit far apart |
+
+# Contact messages API
+
+The website's contact form sends messages here. A Super Admin reads them.
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| POST | `/contact` | Public | Send a message, as JSON. Replies 201 `{ "data": { "id" } }` once it is stored |
+| GET | `/contact` | Admin | Messages, newest first. `?status=new` or `handled`, `?page=1&limit=20` |
+| PATCH | `/contact/:messageId` | Admin | `{ "status": "handled" }`, or `"new"` |
+| DELETE | `/contact/:messageId` | Admin | Delete a message for good |
+
+| Field | Rule |
+|---|---|
+| `name`, `email` | Required, up to 400 characters |
+| `subject` | Up to 400, may be empty |
+| `message` | Required, up to 2000 |
+
+Unlike the other endpoints, `POST /contact` answers invalid input with 422 and
+`{ "error": { "message", "fields": { "email": "..." } } }`, which the form shows beside each
+field. An email address can send 5 messages an hour. One IP address can send 100, because
+the website's server sends the form for all its visitors. More get a 429.

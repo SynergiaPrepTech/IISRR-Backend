@@ -69,6 +69,9 @@ your existing database as `development`.
    Add `HERO_DATA_SOURCE=api` to show the homepage slides from the backend. Migration `009`
    adds the six slides that were already there.
 
+   Add `CONTACT_DATA_SOURCE=api` to let visitors send the contact form. Messages appear in
+   the admin portal, under Messages.
+
    Without `MEMBERS_DATA_SOURCE=api` the website keeps showing its bundled list, and
    changes made by admins do not appear. With it, they appear the next time the page
    is opened.

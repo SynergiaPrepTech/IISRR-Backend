@@ -16,6 +16,9 @@ export const PERMISSIONS = {
   GALLERY_MANAGE: "gallery:manage",
   HERO_MANAGE: "hero:manage",
 
+  // Support
+  CONTACT_MANAGE: "contact:manage",
+
   // Journal
   EDITORIAL_BOARD_MANAGE: "editorial_board:manage",
   MANUSCRIPT_SUBMIT: "manuscript:submit",

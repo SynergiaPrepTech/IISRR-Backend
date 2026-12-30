@@ -8,6 +8,7 @@ export default defineConfig({
       "tests/integration/institution/*.test.js",
       "tests/integration/cms/*.test.js",
       "tests/integration/journals/*.test.js",
+      "tests/integration/support/*.test.js",
       "tests/integration/system/*.test.js",
       "tests/authorization/identity/rbac.test.js",
     ],
