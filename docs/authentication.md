@@ -24,6 +24,7 @@ OTP codes (hashed), cached roles and rate limits.
 | GET | `/auth/me` | |
 | GET, DELETE | `/sessions` | list, or end all |
 | DELETE | `/sessions/:sessionId` | |
+| GET | `/role-assignments` | Query: `role`, `search`, `page`, `limit`. Lists who holds the roles you may assign, with `assignableRoles` |
 | POST | `/role-assignments` | `email, role` |
 | DELETE | `/role-assignments/:userId/:role` | |
 | PATCH | `/users/:userId/status` | `status`: `active` or `suspended` |

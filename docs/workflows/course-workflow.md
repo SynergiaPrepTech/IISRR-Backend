@@ -28,6 +28,48 @@ All paths start with `/api/v1/enrollments` and need
 `super_admin` cannot review applications unless the account also has the
 `course_admin` role.
 
+## Listing courses
+
+`GET /api/v1/courses` is public and returns the published courses, by title:
+
+```json
+{
+  "success": true,
+  "message": "Success",
+  "data": [{ "id": "6f1c...", "title": "Research Methods", "fee": 1500 }]
+}
+```
+
+Use `id` as the `courseId` when applying.
+
+## Managing courses (course admin)
+
+| Method and path | Permission | Purpose |
+| --- | --- | --- |
+| `GET /api/v1/courses/manage` | `course:create` | All courses with every detail, newest first, drafts included |
+| `POST /api/v1/courses` | `course:create`, and `course:publish` when `status` is `published` | Add a course |
+| `PATCH /api/v1/courses/:courseId/status` | `course:publish` | Publish or hide a course |
+
+Add a course with a JSON body. Only `title` and `fee` are required:
+
+| Field | Rules |
+| --- | --- |
+| `title` | 1 to 200 characters |
+| `fee` | Text, more than 0, at most two decimals: `"1500"` or `"1500.50"` |
+| `summary` | At most 300 characters |
+| `description` | At most 5000 characters |
+| `instructor`, `duration` | At most 100 characters each |
+| `level` | `beginner`, `intermediate` or `advanced` |
+| `mode` | `online`, `offline` or `hybrid` |
+| `startDate` | `YYYY-MM-DD` |
+| `eligibility` | At most 1000 characters |
+| `status` | `draft` (default) or `published` |
+
+The answer has the same fields plus `id` and `createdAt`, with `fee` as a number
+and `null` for details that were not given. `PATCH` takes `{ "status": "published" }`
+or `{ "status": "draft" }`. Hiding a course stops new applications and leaves the
+existing ones as they are.
+
 ## Applying
 
 Send `multipart/form-data`:
@@ -164,18 +206,12 @@ also check for an approved enrollment in that course.
 
 ## Setup
 
-1. Run `npm run migrate` to create the `courses` and `enrollments` tables.
+1. Run `npm run migrate` to create the `courses` and `enrollments` tables
+   and add the course details.
 2. Give the reviewer the `course_admin` role: a super admin sends
    `POST /api/v1/role-assignments` with `{ "email": "...", "role": "course_admin" }`.
-3. Add courses. There is no course API yet, so insert them in MySQL:
-
-   ```sql
-   INSERT INTO courses (id, title, fee, status)
-   VALUES (UUID(), 'Research Methods', 1500.00, 'published');
-   ```
-
-   There is no endpoint that lists courses either, so the client needs the
-   `courseId` from this table for now.
+3. Add courses in the admin portal, or with `POST /api/v1/courses`. Published
+   courses then appear in `GET /api/v1/courses`.
 
 Receipts are stored in `storage/receipts`, outside git. Back the folder up, and
 mount it as a volume when running in Docker. Any reverse proxy must accept

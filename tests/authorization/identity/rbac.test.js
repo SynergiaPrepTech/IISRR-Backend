@@ -104,3 +104,30 @@ test("record check: owners and listed managers pass, others do not", async () =>
   // A manager without the permission itself is still refused.
   expect(await visit(await createUser(ROLES.EDITOR_IN_CHIEF))).toBe(403);
 });
+
+test("managers list only the roles they can assign", async () => {
+  const list = async (actor, search = "") => {
+    const { status, body } = await as(api().get(`/api/v1/role-assignments${search}`), actor);
+    return { status, ...body.data };
+  };
+  const finance = await createUser(ROLES.FINANCE_MANAGER, ROLES.STUDENT);
+  await createUser(ROLES.COURSE_ADMIN);
+  const admin = await signIn(await createUser(ROLES.SUPER_ADMIN));
+
+  const all = await list(admin);
+  expect(all.total).toBe(2);
+  expect(all.items.map(({ role }) => role).sort()).toEqual(["course_admin", "finance_manager"]);
+  expect(all.assignableRoles).toContain("course_admin");
+  expect(all.assignableRoles).not.toContain("super_admin");
+
+  const found = await list(admin, `?search=${finance.email}`);
+  expect(found.items).toMatchObject([
+    { user: { id: finance.id, email: finance.email }, role: "finance_manager" },
+  ]);
+  expect((await list(admin, "?search=%25")).total).toBe(0);
+  expect((await list(admin, "?role=finance_manager")).total).toBe(1);
+  expect(await list(admin, "?limit=1&page=2")).toMatchObject({ total: 2, items: [{}] });
+  expect((await list(admin, "?role=student")).status).toBe(403);
+  expect((await list(admin, "?role=unknown")).status).toBe(400);
+  expect((await list(await signIn(await createUser()))).status).toBe(403);
+});

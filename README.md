@@ -9,6 +9,7 @@ REST API for IISRR, built with Node.js, Express 5, MySQL and Redis.
 - **Access control:** roles and permissions, with an audit log
 - **Course enrollment:** users upload a payment receipt, and a course admin
   approves or rejects the application (there is no payment gateway)
+- **Course management:** a course admin adds, publishes and hides courses
 
 The other modules in `src/modules` are empty placeholders for planned work.
 

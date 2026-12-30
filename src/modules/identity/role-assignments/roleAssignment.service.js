@@ -1,6 +1,10 @@
 import { ForbiddenError } from "../../../core/errors/ForbiddenError.js";
 import { NotFoundError } from "../../../core/errors/NotFoundError.js";
-import { canAssignRole, clearRoleCache } from "../permissions/permission.resolver.js";
+import {
+  assignableRoles,
+  canAssignRole,
+  clearRoleCache,
+} from "../permissions/permission.resolver.js";
 import { userRepository } from "../users/user.repository.js";
 import { roleAssignmentRepository } from "./roleAssignment.repository.js";
 
@@ -8,6 +12,17 @@ const assertCanAssign = (actor, role) => {
   if (!canAssignRole(actor.roles, role)) {
     throw new ForbiddenError(`You cannot manage the role "${role}"`);
   }
+};
+
+// Managers see only the roles they can hand out.
+export const listRoleAssignments = async (actor, { role, ...filter }) => {
+  if (role) assertCanAssign(actor, role);
+  const assignable = assignableRoles(actor.roles);
+  const page = await roleAssignmentRepository.findPage({
+    ...filter,
+    roles: role ? [role] : assignable,
+  });
+  return { ...page, assignableRoles: assignable };
 };
 
 export const assignRole = async (actor, { email, role }) => {
