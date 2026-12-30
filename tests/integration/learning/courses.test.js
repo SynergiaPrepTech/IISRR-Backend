@@ -109,3 +109,48 @@ test("other accounts cannot manage courses, and bad details are refused", async 
   expect((await as(api().patch(missing), admin).send({ status: "draft" })).status).toBe(404);
   expect(await query("SELECT id FROM courses")).toHaveLength(1);
 });
+
+test("a course admin edits every detail, without changing the status", async () => {
+  const admin = await signIn(await createUser(ROLES.COURSE_ADMIN));
+  const { id } = (await as(api().post(URL), admin).send({ ...details, status: "published" })).body.data;
+  const edit = (body) => as(api().put(`${URL}/${id}`), admin).send(body);
+
+  const edited = await edit({ title: "Ethics", fee: "500", level: "advanced", status: "draft" });
+  expect(edited.status).toBe(200);
+  expect(edited.body.data).toMatchObject({
+    id,
+    title: "Ethics",
+    fee: 500,
+    level: "advanced",
+    summary: null,
+    startDate: null,
+    status: "published",
+  });
+  expect((await edit({ title: "Ethics" })).status).toBe(400);
+  expect((await as(api().put(`${URL}/${randomUUID()}`), admin).send(details)).status).toBe(404);
+
+  const user = await signIn(await createUser());
+  expect((await as(api().put(`${URL}/${id}`), user).send(details)).status).toBe(403);
+});
+
+test("a course is deleted only while it has no applications", async () => {
+  const admin = await signIn(await createUser(ROLES.COURSE_ADMIN));
+  const applicant = await createUser();
+  const id = await add("Research Methods", 1500, "published");
+  const remove = (actor) => as(api().delete(`${URL}/${id}`), actor);
+  await query(
+    `INSERT INTO enrollments (id, user_id, course_id, course_fee, amount_paid,
+       payment_method, transaction_reference, paid_on, receipt_file)
+     VALUES (?, ?, ?, 1500, 1500, 'upi', 'UTR-1', '2026-01-15', 'a.pdf')`,
+    [randomUUID(), applicant.id, id],
+  );
+  expect((await remove(await signIn(applicant))).status).toBe(403);
+  const refused = await remove(admin);
+  expect(refused.status).toBe(409);
+  expect(refused.body.message).toContain("Hide it instead");
+
+  await query("DELETE FROM enrollments");
+  expect((await remove(admin)).status).toBe(200);
+  expect((await remove(admin)).status).toBe(404);
+  expect(await query("SELECT id FROM courses")).toEqual([]);
+});

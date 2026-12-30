@@ -21,8 +21,11 @@ export const uploadFile = ({ field, maxBytes, types }) => {
       if (!req.file) return fail("A file is required");
 
       const { buffer } = req.file;
-      const type = types.find(({ signature }) =>
-        buffer.subarray(0, signature.length).equals(signature),
+      const has = (bytes, offset = 0) =>
+        buffer.subarray(offset, offset + bytes.length).equals(bytes);
+      const type = types.find(
+        ({ signature, marker }) =>
+          has(signature) && (!marker || has(marker.bytes, marker.offset)),
       );
       if (!type) {
         return fail(`Must be one of: ${types.map(({ extension }) => extension).join(", ")}`);

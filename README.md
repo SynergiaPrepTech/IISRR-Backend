@@ -9,7 +9,10 @@ REST API for IISRR, built with Node.js, Express 5, MySQL and Redis.
 - **Access control:** roles and permissions, with an audit log
 - **Course enrollment:** users upload a payment receipt, and a course admin
   approves or rejects the application (there is no payment gateway)
-- **Course management:** a course admin adds, publishes and hides courses
+- **Course management:** a course admin adds, edits, publishes, hides and
+  deletes courses
+- **Governing body and editorial board:** admins edit the people shown on the
+  website, with their photos and links
 
 The other modules in `src/modules` are empty placeholders for planned work.
 
@@ -63,7 +66,7 @@ the terminal.
 |---|---|
 | `npm run dev` | Start and restart when files change |
 | `npm start` | Start |
-| `npm run migrate` | Apply new files from `src/database/migrations` |
+| `npm run migrate` | Apply new files from `src/database/migrations`, and mark which environment the database belongs to |
 | `npm run create:super-admin` | Create a super admin, or give the role to an existing account |
 | `npm test` | Run the tests |
 
@@ -71,7 +74,7 @@ the terminal.
 
 All settings are listed in [.env.example](.env.example) and checked at startup by
 `src/config/env.config.js`. The server does not start if one is missing or
-invalid. `SMTP_HOST` is required in production.
+invalid. `SMTP_HOST` and `PUBLIC_URL` are required in production.
 
 ## Tests
 
@@ -103,7 +106,7 @@ src/
   routes/v1/      connects the modules to /api/v1
 scripts/          migration and admin scripts
 tests/            integration and authorization tests
-storage/          uploaded receipts, created on first use and not in git
+storage/          uploaded receipts and member photos, created on first use and not in git
 ```
 
 Inside a module, a request goes through
@@ -112,6 +115,8 @@ Inside a module, a request goes through
 ## Documentation
 
 - [Authentication and access control](docs/authentication.md)
+- [Governing body and editorial board API](docs/api-documentation.md)
+- [Deploying to production](docs/deployment.md)
 - [Course enrollment](docs/workflows/course-workflow.md)
 - [Security design and production checklist](docs/security.md)
 - [Reporting a vulnerability](SECURITY.md)

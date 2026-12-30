@@ -1,0 +1,38 @@
+-- The photographs published on the website in December 2026, moved here from its source
+-- files. This is real content, meant for production too. The oldest comes first, because
+-- the gallery shows the last one added at the top.
+INSERT INTO gallery_photos (id, photo, category, alt, caption)
+VALUES
+  ('5c9baf8e-7987-4263-b004-05992919d076', '/images/activities/4.webp', 'Field research',
+   'Workers recover recyclable materials at the Kadapara dumping ground',
+   'Field research on waste recovery in Kadapara, Kolkata'),
+  ('96cbf67c-2800-43c7-9f9c-7c1c2d0afd63', '/images/activities/3.webp', 'Community programmes',
+   'Young participants gather in the shade for an outdoor workshop',
+   'Education and social reform at Royal Chhow Academy, Purulia'),
+  ('6bffa5fd-d3b3-4336-811d-2a2ae1ff0b3e', '/images/activities/5.webp', 'Community programmes',
+   'Students practise dance outdoors beneath the trees',
+   'Cultural workshop at Royal Chhow Academy, Purulia'),
+  ('d434e533-6296-4aa2-b333-561459ccb528', '/images/activities/2.webp', 'World Conference',
+   'Professor Peter Doherty, right, standing beside Dr. Asit Kr. Das',
+   'Nobel laureate Prof. Peter Doherty with Dr. Asit Kr. Das, Director, IISRR'),
+  ('345600e8-0c1f-4c69-abd9-abe46a1e8fa7', '/images/workshops/030.webp', 'Workshops',
+   'Students examine documents around a library table',
+   'Library visit, Kolkata'),
+  ('cf71572e-5812-44c1-8b1d-c3e739d14067', '/images/gallery/harbour.webp', 'Field research',
+   'Fishing boats and workers on the shore',
+   'Survey of fishing communities, Rameswaram'),
+  ('be7001f6-f4ca-41b0-ba53-b8550a2d1bdb', '/images/activities/6.webp', 'World Conference',
+   'Scientists from several countries seated around a dinner table with Dr. Asit Kr. Das',
+   'Scientists from different countries with Dr. Asit Kr. Das, Director, IISRR, at the Town Hall, Perth, Australia, during the World Conference on Science & Technology Education, 11 July 2007'),
+  ('a67e0da7-312f-4dda-a5aa-cc74c9ce5073', '/images/workshops/028.webp', 'Workshops',
+   'Students gather around display cases during a guided visit',
+   'Museum visit at the Asiatic Society, Kolkata'),
+  ('004af3f2-1a73-4a1f-8ec5-3b557452acc1', '/images/workshops/005.webp', 'Workshops',
+   'Participants at the opening ceremony',
+   'Workshop opening, Kolkata'),
+  ('de76aa1e-0ca5-4ef3-ade1-b5121f8ba4af', '/images/workshops/017.webp', 'Workshops',
+   'A student addresses a packed hall at the Asiatic Society',
+   'Students’ Incubation Workshop, Kolkata'),
+  ('46b395e4-694f-4483-bc1c-2c1f9438b15d', '/images/activities/1.webp', 'World Conference',
+   'Dr. Robin Warren seated between a fellow delegate and Dr. Asit Kr. Das in a conference hall',
+   'Nobel laureate Dr. Robin Warren (middle) and Dr. Asit Kr. Das, Director, IISRR, at the World Conference on Science & Technology Education, Perth, Australia, 12 July 2007');

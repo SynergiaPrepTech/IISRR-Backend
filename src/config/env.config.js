@@ -10,6 +10,11 @@ const schema = z
       .enum(["development", "test", "production"])
       .default("development"),
     PORT: z.coerce.number().int().default(5000),
+    // The address visitors use for this API, used in links to photographs.
+    PUBLIC_URL: z
+      .url({ protocol: /^https?$/ })
+      .transform((value) => new URL(value).origin)
+      .optional(),
     CLIENT_ORIGINS: z
       .string()
       .default("http://localhost:3000")
@@ -54,7 +59,15 @@ const schema = z
   .refine((value) => value.NODE_ENV !== "production" || value.SMTP_HOST, {
     path: ["SMTP_HOST"],
     message: "Required in production",
-  });
+  })
+  .refine((value) => value.NODE_ENV !== "production" || value.PUBLIC_URL, {
+    path: ["PUBLIC_URL"],
+    message: "Required in production",
+  })
+  .transform((value) => ({
+    ...value,
+    PUBLIC_URL: value.PUBLIC_URL ?? `http://localhost:${value.PORT}`,
+  }));
 
 // An empty value in .env means "not set".
 const source = Object.fromEntries(

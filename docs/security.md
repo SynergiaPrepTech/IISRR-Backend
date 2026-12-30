@@ -71,8 +71,8 @@ Receipts contain personal and bank details.
 - [ ] MySQL and Redis are not reachable from the internet, and Redis has a password
 - [ ] `MYSQL_SSL=true` if MySQL is on another machine
 - [ ] The MySQL user has access only to this database
-- [ ] The proxy accepts uploads of about 6 MB (`client_max_body_size` in Nginx)
-- [ ] The database and `storage/receipts` are backed up, and the backups are
+- [ ] The proxy accepts uploads of about 11 MB (`client_max_body_size` in Nginx)
+- [ ] The database and `storage` are backed up, and the backups are
       protected
 - [ ] `npm audit` reports nothing that needs fixing
 

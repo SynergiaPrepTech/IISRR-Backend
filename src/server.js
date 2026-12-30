@@ -2,10 +2,11 @@ import { app } from "./app.js";
 import { env } from "./config/env.config.js";
 import { redis } from "./config/redis.config.js";
 import { pool } from "./core/database/connection.js";
+import { assertDatabaseEnvironment } from "./core/database/environment.js";
 import { logger } from "./utils/logger.js";
 
 await redis.connect();
-await pool.query("SELECT 1");
+await assertDatabaseEnvironment();
 
 const server = app.listen(env.PORT, (error) => {
   if (error) throw error;

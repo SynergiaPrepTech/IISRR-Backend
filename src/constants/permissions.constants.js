@@ -9,7 +9,18 @@ export const PERMISSIONS = {
   ACCOUNT_SUSPEND: "account:suspend",
   ROLE_ASSIGN: "role:assign",
 
+  // Institution
+  GOVERNING_BODY_MANAGE: "governing_body:manage",
+
+  // Website content
+  GALLERY_MANAGE: "gallery:manage",
+  HERO_MANAGE: "hero:manage",
+
+  // Support
+  CONTACT_MANAGE: "contact:manage",
+
   // Journal
+  EDITORIAL_BOARD_MANAGE: "editorial_board:manage",
   MANUSCRIPT_SUBMIT: "manuscript:submit",
   PROOF_APPROVE: "proof:approve",
   MANUSCRIPT_SCREEN: "manuscript:screen",
