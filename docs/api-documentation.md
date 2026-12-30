@@ -80,3 +80,27 @@ curl -X POST -H "Authorization: Bearer $TOKEN" -F photo=@visit.jpg \
   -F "caption=Museum visit, Kolkata" -F "alt=Students around a display case" \
   -F "category=Workshops" http://localhost:5000/api/v1/gallery
 ```
+
+# Homepage slides API
+
+A Super Admin manages the slides at the top of the homepage.
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/hero-slides` | Public | All slides, in order |
+| GET | `/hero-slides/photos/:file` | Public | An uploaded file; use the address in `src` |
+| POST | `/hero-slides` | Admin | Add a slide at the end, as `multipart/form-data` with `photo` |
+| PATCH | `/hero-slides/:slideId` | Admin | Change details, as JSON. Only what is sent changes |
+| PUT | `/hero-slides/:slideId/photo` | Admin | Replace the photo, as `multipart/form-data` |
+| PUT | `/hero-slides/order` | Admin | `{ "ids": [...] }` with every slide once |
+| DELETE | `/hero-slides/:slideId` | Admin | Delete a slide and its file. 409 for the last one |
+
+| Field | Rule |
+|---|---|
+| `photo` | JPG, PNG or WebP, up to 10 MB. About 1920 pixels wide is best |
+| `title`, `description` | Required, up to 120 and 250 characters |
+| `alt` | Required, up to 300. Describes the picture for people who cannot see it |
+| `buttonLabel` | Required, up to 40 |
+| `buttonLink` | Required. `https://...`, or a homepage section such as `#research` |
+| `focus`, `mobileFocus` | Optional. The part of the photo kept in view on computers and phones, as `left% top%`. Default `50% 40%` |
+| `mobileWide` | Optional. `true` keeps a wider crop on phones, for people who sit far apart |

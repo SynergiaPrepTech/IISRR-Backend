@@ -1,0 +1,35 @@
+-- The slides published on the homepage in December 2026, moved here from the website's
+-- source files. This is real content, meant for production too.
+INSERT INTO hero_slides
+  (id, sort_order, photo, alt, title, description, button_label, button_link, focus, mobile_focus, mobile_wide)
+VALUES
+  ('d694ebc7-7405-42f5-b198-560adadefc02', 1, '/images/activities/1.webp',
+   'Dr. Robin Warren seated between a fellow delegate and Dr. Asit Kr. Das in a conference hall',
+   'Nobel laureate Dr. Robin Warren',
+   'With Dr. Asit Kr. Das, Director, IISRR · Perth, Australia, 2007',
+   'Explore Research', '#research', '50% 30%', '66% 30%', TRUE),
+  ('c5cd1e17-bd59-4add-90d5-ca0edf1d6ed2', 2, '/images/activities/2.webp',
+   'Professor Peter Doherty, right, standing beside Dr. Asit Kr. Das',
+   'Nobel laureate Prof. Peter Doherty',
+   'With Dr. Asit Kr. Das, Director, IISRR',
+   'About IISRR', '#about', '50% 0%', '55% 0%', FALSE),
+  ('e47501d5-25ec-4958-b695-5fe65a81f7b0', 3, '/images/activities/3.webp',
+   'Young participants gather in the shade for an outdoor workshop',
+   'Empowering Communities Through Education',
+   'Student workshop, Royal Chhow Academy, Purulia',
+   'Explore Activities', '#activities', '50% 60%', '30% 60%', FALSE),
+  ('760209ae-8d9e-487d-9ef4-f9d7d9f90024', 4, '/images/activities/4.webp',
+   'Workers recover recyclable materials at the Kadapara dumping ground',
+   'Understanding Society Through Field Research',
+   'Kadapara dumping ground, Kolkata',
+   'Discover Research', '#research', '50% 40%', '24% 40%', FALSE),
+  ('368c6caf-b8cf-440f-8f70-7d69478434ff', 5, '/images/activities/5.webp',
+   'Students practise dance outdoors beneath the trees',
+   'Preserving Culture, Creating Opportunities',
+   'Cultural workshop, Royal Chhow Academy, Purulia',
+   'View Programmes', 'https://www.iisrr.in/training-workshop/', '50% 30%', '38% 30%', FALSE),
+  ('2b6c5bdf-914e-4ad9-8bde-707687abcb2e', 6, '/images/activities/6.webp',
+   'Scientists from several countries seated around a dinner table with Dr. Asit Kr. Das',
+   'Building International Research Connections',
+   'Scientists from different countries with Dr. Asit Kr. Das · Perth, Australia, 2007',
+   'Explore Conferences', '#events', '50% 30%', '72% 30%', FALSE);

@@ -66,6 +66,9 @@ your existing database as `development`.
    Add `GALLERY_DATA_SOURCE=api` to show the photo gallery from the backend too. Migration
    `007` adds the 11 photographs that were already on the website.
 
+   Add `HERO_DATA_SOURCE=api` to show the homepage slides from the backend. Migration `009`
+   adds the six slides that were already there.
+
    Without `MEMBERS_DATA_SOURCE=api` the website keeps showing its bundled list, and
    changes made by admins do not appear. With it, they appear the next time the page
    is opened.

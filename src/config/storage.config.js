@@ -27,4 +27,8 @@ export const storageConfig = {
     ),
     maxBytes: 10 * 1024 * 1024,
   },
+  heroPhotos: {
+    directory: fileURLToPath(new URL("../../storage/hero", import.meta.url)),
+    maxBytes: 10 * 1024 * 1024,
+  },
 };
