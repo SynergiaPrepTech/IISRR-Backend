@@ -42,6 +42,30 @@ export const courseRepository = {
     return id;
   },
 
+  // The status is changed separately, by people who may publish.
+  update: (id, course) =>
+    query(
+      `UPDATE courses
+       SET title = ?, summary = ?, description = ?, instructor = ?, level = ?, mode = ?,
+         duration = ?, start_date = ?, eligibility = ?, fee = ?
+       WHERE id = ?`,
+      [
+        course.title,
+        course.summary,
+        course.description,
+        course.instructor,
+        course.level,
+        course.mode,
+        course.duration,
+        course.startDate,
+        course.eligibility,
+        course.fee,
+        id,
+      ],
+    ),
+
+  remove: (id) => query("DELETE FROM courses WHERE id = ?", [id]),
+
   setStatus: (id, status) =>
     query("UPDATE courses SET status = ? WHERE id = ?", [status, id]),
 };

@@ -1,6 +1,7 @@
 // SUPER_ADMIN_EMAIL=... SUPER_ADMIN_NAME=... SUPER_ADMIN_PASSWORD=... npm run create:super-admin
 // If the email is already registered, only the role is added.
 import { pool } from "../src/core/database/connection.js";
+import { assertDatabaseEnvironment } from "../src/core/database/environment.js";
 import { redis } from "../src/config/redis.config.js";
 import { ROLES } from "../src/constants/roles.constants.js";
 import {
@@ -16,6 +17,7 @@ const { SUPER_ADMIN_EMAIL, SUPER_ADMIN_NAME, SUPER_ADMIN_PASSWORD } =
   process.env;
 
 try {
+  await assertDatabaseEnvironment();
   await redis.connect();
   const { email } = requestOtpSchema.body.parse({ email: SUPER_ADMIN_EMAIL });
   let user = await userRepository.findByEmail(email);

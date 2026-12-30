@@ -9,7 +9,9 @@ import {
   createCourse,
   listAllCourses,
   listPublishedCourses,
+  removeCourse,
   setCourseStatus,
+  updateCourse,
 } from "./course.service.js";
 
 export const list = asyncHandler(async (req, res) => {
@@ -38,6 +40,29 @@ export const create = asyncHandler(async (req, res) => {
     serializeCourseForAdmin(course),
     "Course added",
   );
+});
+
+export const update = asyncHandler(async (req, res) => {
+  const course = await updateCourse(req.params.courseId, req.body);
+  res.locals.audit = {
+    targetId: course.id,
+    details: { title: course.title, fee: course.fee, change: "updated" },
+  };
+  return APIRES(
+    res,
+    HTTP_STATUS_CODE.SUCCESS,
+    serializeCourseForAdmin(course),
+    "Course updated",
+  );
+});
+
+export const remove = asyncHandler(async (req, res) => {
+  const course = await removeCourse(req.params.courseId);
+  res.locals.audit = {
+    targetId: course.id,
+    details: { title: course.title, change: "deleted" },
+  };
+  return APIRES(res, HTTP_STATUS_CODE.SUCCESS, null, "Course deleted");
 });
 
 export const setStatus = asyncHandler(async (req, res) => {

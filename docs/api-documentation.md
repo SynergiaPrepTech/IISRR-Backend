@@ -1,0 +1,82 @@
+# Governing body and editorial board API
+
+Both lists work the same way. Replace `/governing-body` with `/editorial-board` for the
+editorial board. Paths are relative to `/api/v1`, and answers have the format
+`{ success, message, data }`.
+
+A Super Admin manages both lists. An Editor-in-Chief also manages the editorial board.
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/governing-body` | Public | All members, in display order |
+| GET | `/governing-body/photos/:file` | Public | A photo; use the address in `photo.src` |
+| POST | `/governing-body` | Admin | Add a member, who is listed last |
+| PATCH | `/governing-body/:memberId` | Admin | Change only the fields that are sent |
+| DELETE | `/governing-body/:memberId` | Admin | Remove a member and their photo |
+| PUT | `/governing-body/order` | Admin | `{ "ids": [...] }` with every member's id, in the new order |
+| PUT | `/governing-body/:memberId/photo` | Admin | Upload or replace the photo |
+| DELETE | `/governing-body/:memberId/photo` | Admin | Remove the photo |
+
+Admin requests need `Authorization: Bearer <access token>`; see
+[authentication](authentication.md).
+
+## Fields
+
+| Field | Rule |
+|---|---|
+| `name` | Required, up to 150 characters |
+| `group` | Required, up to 100. The heading on the page, such as `Leadership` or `Editors` |
+| `role` | The designation, such as `Treasurer`, up to 150 |
+| `positions` | Up to 20 posts or occupations, most important first, 300 characters each |
+| `biography` | Up to 5000 characters |
+| `links` | Up to 10 of `{ "label", "url" }`. The address starts with `http://` or `https://` |
+
+Send `null` or `""` to clear `role` or `biography`, and `[]` to clear a list.
+
+## Photos
+
+Add the member first, then send the photo as `multipart/form-data` in a field named
+`photo`: JPG, PNG or WebP, up to 5 MB.
+
+```sh
+curl -X PUT -H "Authorization: Bearer $TOKEN" -F photo=@portrait.jpg \
+  http://localhost:5000/api/v1/governing-body/<memberId>/photo
+```
+
+`photo` is `null` or `{ "src", "alt" }`. `src` is normally a full address. A path such as
+`/images/members/asit-kumar-das.webp` is a file of the IISRR website: an admin panel at
+another address must put the website's address in front of it.
+
+## Errors
+
+| Status | Meaning |
+|---|---|
+| 400 | Invalid input; `errors` lists `{ field, message }` |
+| 401, 403 | Not signed in, or not allowed |
+| 404 | The member no longer exists |
+| 409 | The order does not match the current list; load it again |
+
+# Photo gallery API
+
+A Super Admin manages the gallery.
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/gallery` | Public | All photos, newest upload first. `?limit=8` returns the latest 8 |
+| GET | `/gallery/photos/:file` | Public | An uploaded file; use the address in `src` |
+| POST | `/gallery` | Admin | Upload a photo, as `multipart/form-data` |
+| PATCH | `/gallery/:photoId` | Admin | Change `caption`, `alt` or `category`. Only what is sent changes |
+| DELETE | `/gallery/:photoId` | Admin | Delete a photo and its file |
+
+| Field | Rule |
+|---|---|
+| `photo` | JPG, PNG or WebP, up to 10 MB. About 1600 pixels wide is enough |
+| `caption` | Required, up to 500 characters. Shown under the photo |
+| `alt` | Required, up to 300. Describes the picture for people who cannot see it |
+| `category` | Optional, up to 100. Becomes a filter on the gallery page |
+
+```sh
+curl -X POST -H "Authorization: Bearer $TOKEN" -F photo=@visit.jpg \
+  -F "caption=Museum visit, Kolkata" -F "alt=Students around a display case" \
+  -F "category=Workshops" http://localhost:5000/api/v1/gallery
+```

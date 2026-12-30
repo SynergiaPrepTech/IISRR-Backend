@@ -48,6 +48,8 @@ Use `id` as the `courseId` when applying.
 | --- | --- | --- |
 | `GET /api/v1/courses/manage` | `course:create` | All courses with every detail, newest first, drafts included |
 | `POST /api/v1/courses` | `course:create`, and `course:publish` when `status` is `published` | Add a course |
+| `PUT /api/v1/courses/:courseId` | `course:create` | Replace every detail except `status`. A detail left out is cleared |
+| `DELETE /api/v1/courses/:courseId` | `course:create` | Delete a course. `409` if it has applications: hide it instead |
 | `PATCH /api/v1/courses/:courseId/status` | `course:publish` | Publish or hide a course |
 
 Add a course with a JSON body. Only `title` and `fee` are required:
@@ -68,7 +70,8 @@ Add a course with a JSON body. Only `title` and `fee` are required:
 The answer has the same fields plus `id` and `createdAt`, with `fee` as a number
 and `null` for details that were not given. `PATCH` takes `{ "status": "published" }`
 or `{ "status": "draft" }`. Hiding a course stops new applications and leaves the
-existing ones as they are.
+existing ones as they are. Changing the fee does not change `courseFee` on
+applications already sent.
 
 ## Applying
 

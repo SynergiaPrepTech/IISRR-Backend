@@ -5,6 +5,10 @@ export default defineConfig({
     include: [
       "tests/integration/identity/*.test.js",
       "tests/integration/learning/*.test.js",
+      "tests/integration/institution/*.test.js",
+      "tests/integration/cms/*.test.js",
+      "tests/integration/journals/*.test.js",
+      "tests/integration/system/*.test.js",
       "tests/authorization/identity/rbac.test.js",
     ],
     globalSetup: "./tests/setup/globalSetup.js",
@@ -14,6 +18,7 @@ export default defineConfig({
       NODE_ENV: "test",
       CLIENT_ORIGINS: "http://localhost:3000",
       TRUST_PROXY: "1",
+      PUBLIC_URL: "http://localhost:5000",
       MYSQL_HOST: process.env.TEST_MYSQL_HOST ?? "127.0.0.1",
       MYSQL_PORT: process.env.TEST_MYSQL_PORT ?? "33306",
       MYSQL_USER: process.env.TEST_MYSQL_USER ?? "root",

@@ -9,11 +9,12 @@ import { closeDatabases, resetDatabases } from "../../setup/testDatabase.js";
 import { api, createUser, signIn } from "../../setup/testServer.js";
 
 // Keeps test receipts out of the real storage folder.
-vi.mock("../../../src/config/storage.config.js", async () => {
+vi.mock("../../../src/config/storage.config.js", async (load) => {
   const os = await import("node:os");
   const path = await import("node:path");
   return {
     storageConfig: {
+      ...(await load()).storageConfig,
       receipts: {
         directory: path.join(os.tmpdir(), `iisrr-test-receipts-${process.pid}`),
         maxBytes: 1024 * 1024,

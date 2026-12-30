@@ -15,6 +15,8 @@ const optionalText = (max) =>
     .nullish()
     .transform((value) => value || null);
 
+const params = z.object({ courseId: z.uuid() });
+
 export const createCourseSchema = {
   body: z.object({
     title: z.string().trim().min(1).max(200),
@@ -38,7 +40,15 @@ export const createCourseSchema = {
   }),
 };
 
+export const courseIdSchema = { params };
+
+// Every detail is replaced, so one that is left out is cleared.
+export const updateCourseSchema = {
+  params,
+  body: createCourseSchema.body.omit({ status: true }),
+};
+
 export const courseStatusSchema = {
-  params: z.object({ courseId: z.uuid() }),
+  params,
   body: z.object({ status }),
 };
